@@ -1,0 +1,7 @@
+{
+  "name": "vscode",
+  "version": "1.136.0",
+  "description": "Node runtime for the vscode module used by the extracted CodeForge harness.",
+  "main": "index.js",
+  "license": "MIT"
+}

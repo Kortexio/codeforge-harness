@@ -1,0 +1,44 @@
+{
+  "name": "@kortexio/codeforge-harness",
+  "version": "0.1.0",
+  "description": "Standalone CodeForge agent harness: same loop, tools, and oracle, callable from any Node application.",
+  "author": "Kortexio",
+  "license": "MIT",
+  "main": "./out/index.js",
+  "types": "./out/index.d.ts",
+  "bin": {
+    "codeforge-harness": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "files": [
+    "out",
+    "bin",
+    "packages/vscode",
+    "resources"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && jest --config jest.config.js",
+    "start": "node bin/cli.mjs",
+    "serve": "node bin/cli.mjs serve",
+    "swebench": "node bin/cli.mjs swebench",
+    "swebench:download": "node bin/cli.mjs swebench --download",
+    "swebench:all": "node bin/cli.mjs swebench --all --eval"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "minimatch": "^10.2.6",
+    "playwright": "^1.64.1",
+    "vscode": "file:./packages/vscode"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.136.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.9.3"
+  }
+}

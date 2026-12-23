@@ -1,0 +1,11 @@
+node_modules/
+out/
+coverage/
+*.log
+.env
+.env.*
+.CodeForge/
+.venv/
+.cache/
+runs/
+logs/
