@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeForge Harness — a coding agent that finishes the job</title>
+  <meta name="description" content="Embed the CodeForge coding agent in your own app. 81 tools, verification oracle, scores on qwen4-35b. Node.js, Python, .NET, or HTTP.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/codeforge-icon.svg" alt="">
+        CodeForge Harness
+      </a>
+      <nav class="nav-links">
+        <a href="#scores">Scores</a>
+        <a href="#tools">Tools</a>
+        <a href="#install">Install</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/Kortexio/codeforge-harness">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <img class="logo" src="assets/codeforge-icon.svg" alt="CodeForge">
+      <p class="eyebrow">Open source · MIT · 81 tools</p>
+      <h1>A coding agent that finishes the job.</h1>
+      <p class="lede">Put the CodeForge harness inside your own app. Give it a repo, a task, and any OpenAI-compatible model. It edits the code, runs your tests, and returns the patch.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#install">Install</a>
+        <a class="btn btn-ghost" href="#scores">See the scores</a>
+      </div>
+      <div class="pills">
+        <span class="pill">qwen4-35b-a3b-gsq-rco-iq3_xxs</span>
+        <span class="pill">T2 · 100 / 100 / 100</span>
+        <span class="pill">Node.js · Python · .NET</span>
+        <span class="pill">Local or cloud models</span>
+      </div>
+    </section>
+
+    <section id="features" class="wrap">
+      <div class="section-head">
+        <h2>What you get</h2>
+        <p>The product is the contract around the model: tools, recovery, and a verify command that has to pass.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Fix and ship</h3>
+          <p>The agent reads the repo, edits files, and hands you a git patch your app can review.</p>
+        </article>
+        <article class="card">
+          <h3>Your model</h3>
+          <p>llama.cpp, Ollama, LM Studio, vLLM, or any `/v1` server. Local GPU or cloud.</p>
+        </article>
+        <article class="card">
+          <h3>Honest done</h3>
+          <p>Stuck, truncated, or a red test run counts as failed. Green means the verify command exited 0.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scores" class="wrap">
+      <div class="section-head">
+        <h2>Scores</h2>
+        <p>Measured with <code>qwen4-35b-a3b-gsq-rco-iq3_xxs</code> on a local OpenAI-compatible server. Score is 0–100.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card"><p class="score">100<span>T2 Node · 27 Dec</span></p></article>
+        <article class="card"><p class="score">100<span>T2 Python · 27 Dec</span></p></article>
+        <article class="card"><p class="score">100<span>T2 .NET · 27 Dec</span></p></article>
+        <article class="card"><p class="score">100<span>CS2 Node · 27 Dec</span></p></article>
+      </div>
+      <p class="caption">T2 and CS2 are the 27 Dec re-run after tool parity. Other tasks are the 26 Dec full suite. CS2 Python and CS2 .NET scored 90: hidden checks passed, then a new file landed in protected <code>tests/</code>.</p>
+
+      <div class="table-wrap" style="margin-top:22px">
+        <table>
+          <thead><tr><th>Task</th><th>Date</th><th class="right">Node</th><th class="right">Python</th><th class="right">.NET</th></tr></thead>
+          <tbody>
+            <tr><td>T1 bug fix</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td>T2 feature coupon</td><td>27 Dec</td><td class="right ok">100</td><td class="right ok">100</td><td class="right ok">100</td></tr>
+            <tr><td>T3 navigation</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td>T4 rename refactor</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td>T5 migrate ledger</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td>CS1 bug fix</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td>CS2 feature coupon</td><td>27 Dec</td><td class="right ok">100</td><td class="right warn">90</td><td class="right warn">90</td></tr>
+            <tr><td>CS3 navigation</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td>CS4 scaffold</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td>CS5 review</td><td>26 Dec</td><td class="right">86</td><td class="right">86</td><td class="right">86</td></tr>
+            <tr><td>CS6 five-card run</td><td>26 Dec</td><td class="right">100</td><td class="right">100</td><td class="right">100</td></tr>
+            <tr><td><strong>Mean · 26 Dec full suite</strong></td><td>26 Dec</td><td class="right"><strong>98.73</strong></td><td class="right"><strong>86.91</strong></td><td class="right"><strong>89.18</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">26 Dec T2 scored Node 100, Python 40, .NET 90. 26 Dec CS2 scored Node 100, Python 30, .NET 5. CS5 at 86 is a pass. The mean is the 26 Dec suite mean. The full suite was not re-run after parity.</p>
+      <div class="grid grid-2" style="margin-top:22px">
+        <article class="card">
+          <h3>Model</h3>
+          <p><code>qwen4-35b-a3b-gsq-rco-iq3_xxs</code> on a local OpenAI-compatible server at <code>http://192.168.1.72:11434/v1</code>. Same model on Node, Python, and .NET.</p>
+        </article>
+        <article class="card">
+          <h3>What a pass means</h3>
+          <p>Hidden checks pass, visible checks pass, and no protected path is touched. CS2 Python and .NET hit 90 because they created <code>tests/Acme.Billing.Tests/CouponTests.cs</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Five steps. Your app stays in charge of the workspace and the model endpoint.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><strong>Send a task</strong><span>Workspace path, prompt, and model URL.</span></div></div>
+        <div class="step"><div class="num">2</div><div><strong>The agent works</strong><span>Read, search, edit, and run commands in that repo.</span></div></div>
+        <div class="step"><div class="num">3</div><div><strong>Record the check</strong><span>It stores how this project builds and tests.</span></div></div>
+        <div class="step"><div class="num">4</div><div><strong>Re-run after writes</strong><span>The oracle runs again. Done only when it is green.</span></div></div>
+        <div class="step"><div class="num">5</div><div><strong>Get the result</strong><span><code>loopExit</code>, the reply, and the patch.</span></div></div>
+      </div>
+    </section>
+
+    <section id="tools" class="wrap">
+      <div class="section-head">
+        <h2>Tools</h2>
+        <p>81 names in the catalog. Node, Python, and .NET implement the same list. Agent mode announces CORE plus enabled groups, not every tool on every turn.</p>
+      </div>
+      <input id="tool-search" class="search" type="search" placeholder="Search tools — edit, git_status, browser_click…">
+
+      <div class="tool-group" data-tool-group="files">
+        <h3>Files</h3>
+        <div class="chips">
+          <span class="chip">read</span><span class="chip">write</span><span class="chip">edit</span><span class="chip">apply_patch</span><span class="chip">list</span><span class="chip">delete</span><span class="chip">rename</span><span class="chip">open</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="search">
+        <h3>Search</h3>
+        <div class="chips">
+          <span class="chip">search</span><span class="chip">search_history</span><span class="chip">retrieve</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="shell">
+        <h3>Shell and verify</h3>
+        <div class="chips">
+          <span class="chip">shell</span><span class="chip">await_shell</span><span class="chip">dotnet</span><span class="chip">set_verify_command</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="navigate">
+        <h3>Navigate</h3>
+        <div class="chips">
+          <span class="chip">diagnostics</span><span class="chip">symbols</span><span class="chip">references</span><span class="chip">definition</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="git">
+        <h3>Git</h3>
+        <div class="chips">
+          <span class="chip">git_status</span><span class="chip">git_diff</span><span class="chip">git_log</span><span class="chip">git_blame</span><span class="chip">git_conflicts</span><span class="chip">git_commit_msg</span><span class="chip">git_add</span><span class="chip">git_commit</span><span class="chip">git_push</span><span class="chip">gh_pr_create</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="web">
+        <h3>Web</h3>
+        <div class="chips">
+          <span class="chip">web_search</span><span class="chip">web_fetch</span><span class="chip">web_download</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="browser">
+        <h3>Browser</h3>
+        <div class="chips">
+          <span class="chip">browser_navigate</span><span class="chip">browser_snapshot</span><span class="chip">browser_click</span><span class="chip">browser_type</span><span class="chip">browser_screenshot</span><span class="chip">browser_hover</span><span class="chip">browser_key</span><span class="chip">browser_mouse</span><span class="chip">browser_tabs</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="computer">
+        <h3>Computer</h3>
+        <div class="chips">
+          <span class="chip">computer_screenshot</span><span class="chip">computer_click</span><span class="chip">computer_drag</span><span class="chip">computer_hotkey</span><span class="chip">computer_find_image</span><span class="chip">computer_ocr</span><span class="chip">computer_move</span><span class="chip">computer_type</span><span class="chip">computer_key</span><span class="chip">computer_scroll</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="wiki">
+        <h3>Wiki and memory</h3>
+        <div class="chips">
+          <span class="chip">wiki_read</span><span class="chip">wiki_write</span><span class="chip">wiki_search</span><span class="chip">wiki_fact</span><span class="chip">wiki_facts</span><span class="chip">update_status</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="session">
+        <h3>Session</h3>
+        <div class="chips">
+          <span class="chip">todo_write</span><span class="chip">think</span><span class="chip">submit_and_exit</span><span class="chip">skill</span><span class="chip">create_goal</span><span class="chip">update_goal</span><span class="chip">rename_chat</span><span class="chip">delegate_task</span><span class="chip">ask_user</span><span class="chip">notify_user</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="media">
+        <h3>Media</h3>
+        <div class="chips">
+          <span class="chip">generate_image</span><span class="chip">canvas_write</span><span class="chip">voice_status</span><span class="chip">edit_notebook</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="system">
+        <h3>System</h3>
+        <div class="chips">
+          <span class="chip">process</span><span class="chip">system_monitor</span><span class="chip">clipboard</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="windows">
+        <h3>Windows</h3>
+        <div class="chips">
+          <span class="chip">registry</span><span class="chip">service</span><span class="chip">scheduled_task</span><span class="chip">package</span><span class="chip">windows_account</span><span class="chip">run_elevated</span>
+        </div>
+      </div>
+      <div class="tool-group" data-tool-group="mcp">
+        <h3>MCP</h3>
+        <div class="chips">
+          <span class="chip">mcp_call</span>
+        </div>
+      </div>
+
+      <h3 style="margin:28px 0 12px">CORE on a default Agent turn</h3>
+      <div class="chips">
+        <span class="chip">read</span><span class="chip">edit</span><span class="chip">write</span><span class="chip">delete</span><span class="chip">apply_patch</span><span class="chip">list</span><span class="chip">search</span><span class="chip">search_history</span><span class="chip">retrieve</span><span class="chip">shell</span><span class="chip">await_shell</span><span class="chip">dotnet</span><span class="chip">set_verify_command</span><span class="chip">diagnostics</span><span class="chip">todo_write</span><span class="chip">submit_and_exit</span><span class="chip">delegate_task</span><span class="chip">think</span><span class="chip">update_status</span><span class="chip">skill</span><span class="chip">create_goal</span><span class="chip">update_goal</span><span class="chip">rename_chat</span><span class="chip">canvas_write</span>
+      </div>
+      <p class="caption">Agent with empty prefs also announces <code>browser</code> and <code>web</code>. Weak / <code>edit-write</code> hides <code>apply_patch</code>. Weak also hides <code>delegate_task</code>. <code>search_history</code> appears only when state.db is on and the workspace has more than one session. Ask, Explore, and Plan announce a smaller read-oriented list.</p>
+    </section>
+
+    <section id="install" class="wrap">
+      <div class="section-head">
+        <h2>Install</h2>
+        <p>Pick a language. You need a workspace and a model server. GitHub install is the path today.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="node" aria-selected="true">Node.js</button>
+        <button class="tab" data-tab="python" aria-selected="false">Python</button>
+        <button class="tab" data-tab="dotnet" aria-selected="false">.NET</button>
+        <button class="tab" data-tab="http" aria-selected="false">HTTP</button>
+      </div>
+
+      <div class="panel active" data-panel="node">
+        <div class="code-wrap">
+          <button class="copy" data-copy="#code-node">Copy</button>
+          <pre id="code-node">npm install github:Kortexio/codeforge-harness
+
+import { runAgent } from '@kortexio/codeforge-harness';
+
+const result = await runAgent({
+  workspace: './my-repo',
+  task: 'Fix the failing test.',
+  llm: {
+    baseUrl: 'http://127.0.0.1:11434/v1',
+    model: 'qwen4-35b-a3b',
+  },
+});</pre>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="python">
+        <div class="code-wrap">
+          <button class="copy" data-copy="#code-python">Copy</button>
+          <pre id="code-python">pip install "git+https://github.com/Kortexio/codeforge-harness.git"
+
+from codeforge_harness import run_agent
+
+result = run_agent(
+    workspace="./my-repo",
+    task="Fix the failing test.",
+    llm={
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "model": "qwen4-35b-a3b",
+    },
+)</pre>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="dotnet">
+        <div class="code-wrap">
+          <button class="copy" data-copy="#code-dotnet">Copy</button>
+          <pre id="code-dotnet">git clone https://github.com/Kortexio/codeforge-harness.git
+dotnet add your-app.csproj reference codeforge-harness/src/dotnet/Kortexio.CodeForge.Harness.csproj
+
+var result = await Loop.RunAgent(
+    "./my-repo",
+    "Fix the failing test.",
+    new JsonObject {
+        ["baseUrl"] = "http://127.0.0.1:11434/v1",
+        ["model"] = "qwen4-35b-a3b",
+    });</pre>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="http">
+        <div class="code-wrap">
+          <button class="copy" data-copy="#code-http">Copy</button>
+          <pre id="code-http">npx --yes github:Kortexio/codeforge-harness serve --host 127.0.0.1 --port 8787
+
+POST /v1/runs     { workspace, task, llm }
+GET  /v1/runs/:id { id, status, result?, error? }
+GET  /health      { ok: true }</pre>
+        </div>
+      </div>
+      <p class="note">Need a key? Set <code>CODEFORGE_API_KEY</code>. Browser tools need <code>npx playwright install</code> once. npm, PyPI, and NuGet packages are not published yet.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>MIT · Kortexio · <a href="https://github.com/Kortexio/CodeForge">CodeForge IDE</a></span>
+      <span><a href="https://github.com/Kortexio/codeforge-harness">Source</a> · <a href="https://github.com/Kortexio/codeforge-harness/issues">Issues</a></span>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

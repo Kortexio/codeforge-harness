@@ -1,11 +1,38 @@
 {
   "name": "@kortexio/codeforge-harness",
   "version": "0.1.0",
-  "description": "Standalone CodeForge agent harness: same loop, tools, and oracle, callable from any Node application.",
+  "description": "Standalone CodeForge agent harness: same loop, tools, and oracle, callable from Node, Python, .NET, CLI, or HTTP.",
   "author": "Kortexio",
   "license": "MIT",
+  "keywords": [
+    "codeforge",
+    "coding-agent",
+    "ai-agent",
+    "agent-harness",
+    "llm",
+    "openai-compatible",
+    "mcp",
+    "swe-bench",
+    "typescript",
+    "nodejs"
+  ],
+  "homepage": "https://github.com/Kortexio/codeforge-harness#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kortexio/codeforge-harness.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kortexio/codeforge-harness/issues"
+  },
   "main": "./out/index.js",
   "types": "./out/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./out/index.d.ts",
+      "require": "./out/index.js",
+      "default": "./out/index.js"
+    }
+  },
   "bin": {
     "codeforge-harness": "./bin/cli.mjs"
   },
@@ -17,10 +44,15 @@
     "bin",
     "packages/vscode",
     "resources",
-    "contract"
+    "contract",
+    "scripts/prepare.mjs",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepare": "node scripts/prepare.mjs",
+    "prepublishOnly": "npm run build",
     "test": "npm run build && jest --config jest.config.js",
     "start": "node bin/cli.mjs",
     "serve": "node bin/cli.mjs serve",

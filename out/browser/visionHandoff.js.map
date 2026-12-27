@@ -1,0 +1,1 @@
+{"version":3,"file":"visionHandoff.js","sourceRoot":"","sources":["../../src/nodejs/browser/visionHandoff.ts"],"names":[],"mappings":";AAAA,2FAA2F;;AAI3F,4CAEC;AAED,oDAIC;AAVD,IAAI,OAA2B,CAAC;AAEhC,SAAgB,gBAAgB,CAAC,OAA2B;IAC3D,OAAO,GAAG,OAAO,CAAC;AACnB,CAAC;AAED,SAAgB,oBAAoB;IACnC,MAAM,IAAI,GAAG,OAAO,CAAC;IACrB,OAAO,GAAG,SAAS,CAAC;IACpB,OAAO,IAAI,CAAC;AACb,CAAC"}

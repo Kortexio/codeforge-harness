@@ -5,8 +5,19 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "codeforge-harness"
 version = "0.1.0"
-description = "Native Python CodeForge harness SDK"
+description = "Native Python CodeForge harness SDK: same agent loop, tools, and oracle as the Node package."
 requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kortexio" }]
+keywords = [
+    "codeforge",
+    "coding-agent",
+    "ai-agent",
+    "agent-harness",
+    "llm",
+    "openai-compatible",
+    "mcp",
+]
 dependencies = []
 
 [project.optional-dependencies]
