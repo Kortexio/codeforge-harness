@@ -3,6 +3,8 @@
  * CLI and HTTP entry for the extracted harness.
  *
  *   node bin/cli.mjs run --workspace <dir> --task <text> --base-url <url> --model <id> [--api-key k]
+ *   node bin/cli.mjs chat --workspace <dir> --text <text> [--session id]
+ *   node bin/cli.mjs settings
  *   node bin/cli.mjs serve [--host 127.0.0.1] [--port 8787]
  *   node bin/cli.mjs swebench --download
  *   node bin/cli.mjs swebench --list
@@ -74,6 +76,8 @@ async function cmdRun(flags) {
 		mode: flags.mode ? String(flags.mode) : 'agent',
 		sessionId: flags.session ? String(flags.session) : undefined,
 		profileHome: flags.profileHome ? String(flags.profileHome) : undefined,
+		codeforgeHome: flags.home ? path.resolve(String(flags.home)) : undefined,
+		connectMcp: String(flags.mcp ?? 'on') !== 'off',
 	});
 	const out = flags.out ? path.resolve(String(flags.out)) : null;
 	const json = JSON.stringify(result, null, 2);
@@ -241,6 +245,37 @@ async function cmdRunRequest(requestPath, resultPath) {
 	process.exit(result.loopExit === 'done' ? 0 : 1);
 }
 
+async function cmdChat(flags) {
+	if (!flags.workspace || !flags.text) die('need --workspace and --text');
+	const { openChatSession } = loadSdk();
+	const session = await openChatSession({
+		workspace: path.resolve(String(flags.workspace)),
+		sessionId: flags.session ? String(flags.session) : undefined,
+		codeforgeHome: flags.home ? String(flags.home) : undefined,
+		connectMcp: String(flags.mcp ?? 'on') !== 'off',
+		llm:
+			flags['base-url'] && flags.model
+				? {
+						baseUrl: String(flags['base-url']),
+						model: String(flags.model),
+						apiKey: flags['api-key'] ? String(flags['api-key']) : process.env.CODEFORGE_API_KEY || '',
+						provider: flags.provider ? String(flags.provider) : 'openai',
+						serverId: flags.server ? String(flags.server) : undefined,
+					}
+				: undefined,
+	});
+	const result = await session.send(String(flags.text));
+	session.close();
+	console.log(JSON.stringify(result, null, 2));
+	process.exit(result.loopExit === 'done' ? 0 : 1);
+}
+
+async function cmdSettings() {
+	const { settingsSdk } = loadSdk();
+	const state = await settingsSdk.getState();
+	console.log(JSON.stringify(state, null, 2));
+}
+
 async function cmdServe(flags) {
 	const { listenHarnessServer } = loadSdk();
 	const host = flags.host ? String(flags.host) : '127.0.0.1';
@@ -266,6 +301,28 @@ if (cmd === 'serve') {
 		console.error(err instanceof Error ? err.message : String(err));
 		process.exit(1);
 	});
+} else if (cmd === 'chat') {
+	cmdChat(flags).catch(err => {
+		console.error(err instanceof Error ? err.message : String(err));
+		process.exit(1);
+	});
+} else if (cmd === 'settings') {
+	cmdSettings().catch(err => {
+		console.error(err instanceof Error ? err.message : String(err));
+		process.exit(1);
+	});
+} else if (cmd === 'parity-tools') {
+	const { announcedToolNames } = loadSdk();
+	if (flags.home) process.env.CODEFORGE_HOME = path.resolve(String(flags.home));
+	const names = announcedToolNames({
+		mode: flags.mode ? String(flags.mode) : 'agent',
+		workspace: flags.workspace ? path.resolve(String(flags.workspace)) : undefined,
+		weak: String(flags.weak ?? 'on') !== 'off',
+		mcpAvailable: false,
+		chatSession: Boolean(flags.chat),
+		model: flags.model ? String(flags.model) : '',
+	});
+	console.log(JSON.stringify(names));
 } else if (cmd === 'swebench') {
 	cmdSwebench(flags).catch(err => {
 		console.error(err instanceof Error ? err.message : String(err));

@@ -14,6 +14,26 @@ let configMap = {};
 /** @type {Map<string, Array<{ message: string, severity: number, range: { start: { line: number, character: number } } }>>} */
 let diagnosticsMap = new Map();
 
+function currentSession() {
+	const als = globalThis[Symbol.for('codeforge.sessionAls')];
+	return als && typeof als.getStore === 'function' ? als.getStore() : undefined;
+}
+
+function activeWorkspace() {
+	const session = currentSession();
+	return session && session.workspace ? session.workspace : workspaceRoot;
+}
+
+function activeConfig() {
+	const session = currentSession();
+	return session && session.config ? session.config : configMap;
+}
+
+function activeDiagnostics() {
+	const session = currentSession();
+	return session && session.diagnostics ? session.diagnostics : diagnosticsMap;
+}
+
 function makeUri(fsPath) {
 	const normalized = path.resolve(String(fsPath));
 	return {
@@ -25,7 +45,7 @@ function makeUri(fsPath) {
 }
 
 function toFsPath(uriOrPath) {
-	if (!uriOrPath) return workspaceRoot;
+	if (!uriOrPath) return activeWorkspace();
 	if (typeof uriOrPath === 'string') return path.resolve(uriOrPath);
 	return path.resolve(uriOrPath.fsPath || String(uriOrPath));
 }
@@ -94,16 +114,18 @@ const vscode = {
 	workspace: {
 		textDocuments: [],
 		get workspaceFolders() {
+			const root = activeWorkspace();
 			return [
 				{
-					uri: makeUri(workspaceRoot),
-					name: path.basename(workspaceRoot),
+					uri: makeUri(root),
+					name: path.basename(root),
 					index: 0,
 				},
 			];
 		},
 		getConfiguration: section => ({
 			get: (key, defaultValue) => {
+				const configMap = activeConfig();
 				const full = section ? `${section}.${key}` : key;
 				if (Object.prototype.hasOwnProperty.call(configMap, full)) return configMap[full];
 				if (section && Object.prototype.hasOwnProperty.call(configMap, `${section}.${key}`)) {
@@ -119,12 +141,12 @@ const vscode = {
 		}),
 		asRelativePath: u => {
 			const p = toFsPath(u);
-			const rel = path.relative(workspaceRoot, p);
+			const rel = path.relative(activeWorkspace(), p);
 			return rel.startsWith('..') ? p : rel.replace(/\\/g, '/');
 		},
 		findFiles: async (include, _exclude, maxResults = 400) => {
 			const pattern = typeof include === 'string' ? include : include?.pattern || '**/*';
-			const base = include instanceof RelativePattern ? include.base : workspaceRoot;
+			const base = include instanceof RelativePattern ? include.base : activeWorkspace();
 			const all = [];
 			walkFiles(base, all, maxResults * 4);
 			const matched = [];
@@ -252,6 +274,7 @@ const vscode = {
 	},
 	languages: {
 		getDiagnostics: uri => {
+			const diagnosticsMap = activeDiagnostics();
 			if (uri) {
 				const key = toFsPath(uri).replace(/\\/g, '/').toLowerCase();
 				const base = path.basename(key).toLowerCase();
@@ -288,18 +311,29 @@ const vscode = {
 
 module.exports = vscode;
 module.exports.__setWorkspace = root => {
-	workspaceRoot = path.resolve(root);
+	const resolved = path.resolve(root);
+	const session = currentSession();
+	if (session) session.workspace = resolved;
+	else workspaceRoot = resolved;
 };
 module.exports.__setConfig = obj => {
-	configMap = { ...(obj || {}) };
+	const next = { ...(obj || {}) };
+	const session = currentSession();
+	if (session) session.config = next;
+	else configMap = next;
 };
 module.exports.__setDiagnostics = map => {
-	diagnosticsMap = new Map();
-	if (!map) return;
-	for (const [k, v] of map instanceof Map ? map : Object.entries(map)) {
-		const raw = String(k);
-		const abs = path.isAbsolute(raw) ? path.resolve(raw) : path.resolve(workspaceRoot, raw);
-		diagnosticsMap.set(abs, v);
+	const next = new Map();
+	const root = activeWorkspace();
+	if (map) {
+		for (const [k, v] of map instanceof Map ? map : Object.entries(map)) {
+			const raw = String(k);
+			const abs = path.isAbsolute(raw) ? path.resolve(raw) : path.resolve(root, raw);
+			next.set(abs, v);
+		}
 	}
+	const session = currentSession();
+	if (session) session.diagnostics = next;
+	else diagnosticsMap = next;
 };
-module.exports.__getWorkspace = () => workspaceRoot;
+module.exports.__getWorkspace = () => activeWorkspace();

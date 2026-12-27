@@ -5,13 +5,13 @@
     "outDir": "out",
     "lib": ["ES2022"],
     "sourceMap": true,
-    "rootDir": "src",
+    "rootDir": "src/nodejs",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "declaration": true
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "out", "src/**/*.selftest.ts"]
+  "include": ["src/nodejs/**/*"],
+  "exclude": ["node_modules", "out", "src/nodejs/**/*.selftest.ts"]
 }

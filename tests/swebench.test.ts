@@ -12,7 +12,7 @@ import {
 	runSwebenchInstance,
 	runSwebenchSuite,
 	VERIFIED_DATASET,
-} from '../src/bench/swebench';
+} from '../src/nodejs/bench/swebench';
 import {
 	callTool,
 	installDispatchModel,

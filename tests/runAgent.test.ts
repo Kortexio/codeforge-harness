@@ -2,8 +2,8 @@ import { spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { createHarnessServer } from '../src/sdk/httpServer';
-import { runAgent } from '../src/sdk/runAgent';
+import { createHarnessServer } from '../src/nodejs/sdk/httpServer';
+import { runAgent } from '../src/nodejs/sdk/runAgent';
 import {
 	callTool,
 	installDispatchModel,
@@ -183,7 +183,7 @@ describe('extracted harness SDK', () => {
 			connectMcp: true,
 		});
 		expect(result.mcpToolCount).toBe(0);
-		const { getMcp } = await import('../src/mcp/mcpClient');
+		const { getMcp } = await import('../src/nodejs/mcp/mcpClient');
 		expect(getMcp()).toBeDefined();
 		const profileFile = path.join(profileHome, 'ai', 'model-profiles', 'lab', 'scripted-model', 'profile.json');
 		expect(fs.existsSync(profileFile)).toBe(true);

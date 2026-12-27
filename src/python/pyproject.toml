@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeforge-harness"
+version = "0.1.0"
+description = "Native Python CodeForge harness SDK"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+browser = ["playwright"]
+test = ["pytest"]
+
+[project.scripts]
+codeforge-harness-py = "codeforge_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["codeforge_harness*"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+codeforge_harness = [
+    "resources/skills/*.md",
+    "resources/skills/**/*.md",
+    "contract/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

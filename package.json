@@ -16,7 +16,8 @@
     "out",
     "bin",
     "packages/vscode",
-    "resources"
+    "resources",
+    "contract"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -25,7 +26,8 @@
     "serve": "node bin/cli.mjs serve",
     "swebench": "node bin/cli.mjs swebench",
     "swebench:download": "node bin/cli.mjs swebench --download",
-    "swebench:all": "node bin/cli.mjs swebench --all --eval"
+    "swebench:all": "node bin/cli.mjs swebench --all --eval",
+    "bench:codeforge": "node scripts/codeforge-bench.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",

@@ -3,7 +3,8 @@ module.exports = {
 	preset: 'ts-jest',
 	testEnvironment: 'node',
 	rootDir: '.',
-	testMatch: ['<rootDir>/tests/**/*.test.ts'],
+	testMatch: ['<rootDir>/tests/**/*.test.ts', '<rootDir>/tests/nodejs/**/*.test.ts'],
+	modulePathIgnorePatterns: ['<rootDir>/.cache/'],
 	moduleFileExtensions: ['ts', 'js', 'json'],
 	transform: {
 		'^.+\\.tsx?$': [

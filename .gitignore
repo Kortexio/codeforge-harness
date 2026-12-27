@@ -9,3 +9,8 @@ coverage/
 .cache/
 runs/
 logs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+src/dotnet/**/bin/
+src/dotnet/**/obj/
